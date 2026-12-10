@@ -1,0 +1,18 @@
+[
+  {
+    "id": "analyst",
+    "description": "Esclarece requisito ambíguo ou investiga defeito; devolve critérios ou diagnóstico sem alterar o produto."
+  },
+  {
+    "id": "architect",
+    "description": "Planeja mudança com decisão técnica material, contrato ou risco; não implementa."
+  },
+  {
+    "id": "implementer",
+    "description": "Executa alteração delimitada com critérios, plano e autorização vigentes."
+  },
+  {
+    "id": "reviewer",
+    "description": "Avalia diff e evidências de uma mudança ou revisão solicitada; devolve achados sem corrigir a fonte."
+  }
+]

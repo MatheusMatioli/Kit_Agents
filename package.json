@@ -1,0 +1,8 @@
+{
+  "name": "engineering-agent-kit",
+  "version": "1.4.0",
+  "private": true,
+  "type": "module",
+  "engines": {"node": ">=20"},
+  "scripts": {"test": "node tooling/ci.mjs"}
+}

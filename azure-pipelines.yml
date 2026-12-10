@@ -1,0 +1,24 @@
+# CI do produto; não executa demandas nem escolhe modelo.
+trigger:
+  branches:
+    include:
+      - main
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+  - checkout: self
+    persistCredentials: false
+  - task: UseNode@1
+    inputs:
+      version: '24.x'
+    displayName: Preparar Node.js
+  - script: node tooling/ci.mjs --output "$(Build.ArtifactStagingDirectory)/engineering-agent-kit"
+    displayName: Validar e compor os pacotes
+  - task: PublishPipelineArtifact@1
+    condition: succeededOrFailed()
+    inputs:
+      targetPath: '$(Build.ArtifactStagingDirectory)/engineering-agent-kit'
+      artifact: engineering-agent-kit
+    displayName: Guardar pacotes e evidências

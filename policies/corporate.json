@@ -1,0 +1,11 @@
+{
+  "functionalGate": true,
+  "technicalGate": true,
+  "finalGate": true,
+  "requiredHumanApprovals": 1,
+  "independentReview": true,
+  "realDataAllowed": false,
+  "gitActions": "human-only",
+  "externalWrites": "explicit-authorization",
+  "maxCorrectionRounds": 2
+}

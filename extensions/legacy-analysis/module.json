@@ -1,0 +1,11 @@
+{
+  "id": "legacy-analysis",
+  "description": "Investigar comportamento legado e fundamentar especificações ou cards locais usando fontes autorizadas.",
+  "roles": [
+    {
+      "id": "legacy-analyst",
+      "description": "Investiga comportamento legado a partir de fontes autorizadas e devolve especificação ou cards locais com evidências e lacunas, sem alterar o produto.",
+      "instruction": "Aplique .agents/skills/analyze-legacy/SKILL.md; o orquestrador persiste os artefatos locais autorizados."
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "schemaVersion": "1.0",
+  "name": "engineering-agent-kit",
+  "version": "1.4.0",
+  "stacks": ["dotnet", "react-typescript"],
+  "extensions": ["legacy-analysis"]
+}

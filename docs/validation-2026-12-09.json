@@ -1,0 +1,52 @@
+{
+  "date": "2026-12-09",
+  "product": "engineering-agent-kit",
+  "productVersion": "1.3.0",
+  "scope": "deterministic-product-suite",
+  "runtime": "v24.22.3",
+  "platform": "win32",
+  "command": "node tooling/ci.mjs --output ./artifacts/<new-directory>",
+  "suites": [
+    {
+      "name": "product-tests",
+      "total": 30,
+      "passed": 30,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "name": "dotnet-legacy-analysis-runtime-tests",
+      "total": 54,
+      "passed": 53,
+      "failed": 0,
+      "skipped": 1
+    },
+    {
+      "name": "react-typescript-legacy-analysis-runtime-tests",
+      "total": 54,
+      "passed": 53,
+      "failed": 0,
+      "skipped": 1
+    }
+  ],
+  "totals": {
+    "passed": 136,
+    "failed": 0,
+    "skipped": 2
+  },
+  "verifiedPackages": [
+    "dotnet",
+    "dotnet-legacy-analysis",
+    "react-typescript",
+    "react-typescript-legacy-analysis"
+  ],
+  "skipReasons": [
+    "Filesystem cannot keep distinct case-only names: one skip per stack on this Windows environment."
+  ],
+  "applicationChecks": "not-rerun; see historical evidence dated 2026-11-30",
+  "nativeExecutorHomologation": "not-run",
+  "azureExecution": "not-run",
+  "contextBenchmark": "not-run",
+  "humanAcceptance": false,
+  "remotePublication": "not-performed"
+}

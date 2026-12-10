@@ -1,0 +1,28 @@
+# Copy to the consumer repository after configuring the managed pool and permissions.
+# Replace the repository name, immutable release tag, and pool name deliberately.
+trigger: none
+pr: none
+
+parameters:
+- name: workItemId
+  displayName: Azure Boards work item ID
+  type: string
+  default: ''
+
+resources:
+  repositories:
+  - repository: engineeringAgentKit
+    type: git
+    name: Engineering/engineering-agent-kit
+    ref: refs/tags/v1.3.0
+
+jobs:
+- template: azure/boards-job.yml@engineeringAgentKit
+  parameters:
+    workItemId: ${{ parameters.workItemId }}
+    poolName: Engineering-Agents
+    timeoutMinutes: 15
+
+# Configure EngineeringAgentLauncher as a protected pipeline variable containing
+# an absolute path to a pool-managed executable or .mjs launcher.
+# No credential belongs in this YAML or in a runtime parameter.

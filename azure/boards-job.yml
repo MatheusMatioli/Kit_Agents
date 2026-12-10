@@ -1,0 +1,70 @@
+# Azure DevOps Services. Include from a consumer repository; see ../docs/azure.md.
+parameters:
+- name: workItemId
+  type: string
+- name: poolName
+  type: string
+- name: timeoutMinutes
+  type: number
+  default: 15
+  values: [5, 10, 15, 30]
+
+jobs:
+- job: EngineeringAgent
+  displayName: Investigate Azure Boards work item
+  timeoutInMinutes: ${{ parameters.timeoutMinutes }}
+  cancelTimeoutInMinutes: 1
+  variables:
+    EAKReportReady: 'false'
+  pool:
+    name: ${{ parameters.poolName }}
+  steps:
+  - checkout: self
+    path: s/eak-project
+    persistCredentials: false
+    submodules: false
+    fetchDepth: 1
+  - checkout: engineeringAgentKit
+    path: s/eak-kit
+    persistCredentials: false
+    submodules: false
+    fetchDepth: 1
+  - pwsh: |
+      $ErrorActionPreference = 'Stop'
+      & node --version
+      if ($LASTEXITCODE -ne 0) { throw 'Node is required on the managed pool.' }
+      & node (Join-Path $env:EAK_KIT_ROOT 'azure/cli.mjs') prepare
+      if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+    displayName: Read selected Boards fields
+    env:
+      EAK_KIT_ROOT: $(Pipeline.Workspace)/s/eak-kit
+      EAK_COLLECTION_URI: $(System.CollectionUri)
+      EAK_BOARDS_PROJECT: $(System.TeamProject)
+      EAK_WORK_ITEM_ID: ${{ parameters.workItemId }}
+      EAK_PRIVATE_DIRECTORY: $(Agent.TempDirectory)/eak-private-$(Build.BuildId)-$(System.JobAttempt)
+      SYSTEM_ACCESSTOKEN: $(System.AccessToken)
+  - pwsh: |
+      $ErrorActionPreference = 'Stop'
+      & node (Join-Path $env:EAK_KIT_ROOT 'azure/cli.mjs') run
+      $executionExit = $LASTEXITCODE
+      if (Test-Path -LiteralPath (Join-Path $env:EAK_REPORT_DIRECTORY 'report.json')) {
+        Write-Host '##vso[task.setvariable variable=EAKReportReady]true'
+      }
+      exit $executionExit
+    displayName: Run managed investigation launcher
+    env:
+      EAK_KIT_ROOT: $(Pipeline.Workspace)/s/eak-kit
+      EAK_PROJECT_ROOT: $(Pipeline.Workspace)/s/eak-project
+      EAK_PRIVATE_DIRECTORY: $(Agent.TempDirectory)/eak-private-$(Build.BuildId)-$(System.JobAttempt)
+      EAK_REPORT_DIRECTORY: $(Build.ArtifactStagingDirectory)/eak-report-$(Build.BuildId)-$(System.JobAttempt)
+      EAK_RUN_ID: boards-$(Build.BuildId)-$(System.JobAttempt)
+      EAK_SOURCE_REVISION: $(Build.SourceVersion)
+      EAK_TIMEOUT_MS: '240000'
+      ENGINEERING_AGENT_LAUNCHER: $(EngineeringAgentLauncher)
+  - task: PublishPipelineArtifact@1
+    displayName: Publish proposal report
+    condition: and(succeededOrFailed(), eq(variables['EAKReportReady'], 'true'))
+    inputs:
+      targetPath: $(Build.ArtifactStagingDirectory)/eak-report-$(Build.BuildId)-$(System.JobAttempt)/report.json
+      artifact: engineering-agent-report
+      publishLocation: pipeline

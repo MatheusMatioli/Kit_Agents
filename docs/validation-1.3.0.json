@@ -1,0 +1,55 @@
+{
+  "date": "2026-11-30",
+  "runtime": "v24.22.3",
+  "productVersion": "1.3.0",
+  "productTests": {
+    "passed": 30,
+    "failed": 0,
+    "skipped": 0
+  },
+  "runtimeTests": {
+    "dotnet": {
+      "passed": 52,
+      "failed": 0,
+      "skipped": 2
+    },
+    "reactTypescript": {
+      "passed": 52,
+      "failed": 0,
+      "skipped": 2
+    }
+  },
+  "totals": {
+    "passed": 134,
+    "failed": 0,
+    "skipped": 4
+  },
+  "skipReasons": [
+    "Filesystem does not preserve distinct case-only names: once per stack",
+    "npm direct CLI unavailable: once per stack"
+  ],
+  "commonFilesEqual": 31,
+  "consumers": [
+    {
+      "project": "PortalAuditoria",
+      "validationPassed": false,
+      "version": "1.3.0"
+    },
+    {
+      "project": "PotalAuditoriaAPI",
+      "validationPassed": true,
+      "version": "1.3.0"
+    }
+  ],
+  "backendApplicationTests": {
+    "passed": 213,
+    "failed": 0,
+    "skipped": 0
+  },
+  "frontendApplicationChecks": "pending-npm-unavailable",
+  "nativeExecutorHomologation": "not-run",
+  "azureExecution": "not-run",
+  "contextConsumption": "not-measured",
+  "skillPythonValidator": "unavailable-no-python; skill frontmatter and links checked by kit verify",
+  "accepted": false
+}

@@ -1,0 +1,11 @@
+node_modules/
+dist/
+artifacts/
+.agent-kit-install.lock/
+*.local.json
+.agent-kit-history/
+.env
+.env.*
+!.env.example
+/install-api.json
+/update-api.json
