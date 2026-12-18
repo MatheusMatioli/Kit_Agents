@@ -229,7 +229,7 @@
    <li><strong>Compatibilidade:</strong> independência de modelo no núcleo não garante execução nativa em toda LLM, versão ou superfície. Adaptadores e ambiente precisam de validação.</li>
    <li><strong>Contexto:</strong> leitura seletiva é uma estratégia. Não há benchmark que comprove economia de tokens. Não confundir uso acumulado com ocupação da janela.</li>
   </ul>
-  <p class="source-note">Este documento é autossuficiente: CSS, diagramas SVG e interações estão incorporados. Os controles apenas mudam a apresentação; não executam comandos, agentes ou chamadas de rede. Ao copiar somente este HTML, a apresentação continua funcionando; links de documentação exigem o checkout completo. Os links abrem documentos, sem executar o kit.</p>
+  <p class="source-note">Os diagramas e controles funcionam sem internet e não executam o kit. Na versão online, os guias e pacotes vêm do GitHub. Para acessar esses arquivos offline, mantenha a estrutura do repositório ao baixar a apresentação.</p>
  </details>
  <div class="footer"><span>ENGINEERING AGENT KIT · Documento de funcionamento · v1.4.0</span><span>Revisado em 09/12/2026 · Execução em 30/11/2026</span></div>
 </section>
@@ -259,6 +259,14 @@
  'use strict';
  var $=function(id){return document.getElementById(id);};
  var all=function(selector){return Array.from(document.querySelectorAll(selector));};
+ // No Pages, os guias abrem no GitHub e os ZIPs vêm do repositório. A cópia local usa os caminhos originais.
+ if (location.hostname === 'matheusmatioli.github.io') {
+  var guides='https://github.com/MatheusMatioli/Kit_Agents/blob/main/docs/apresentacao/';
+  var packages='https://raw.githubusercontent.com/MatheusMatioli/Kit_Agents/main/docs/apresentacao/';
+  all('a[href^="../"]').forEach(function(link){
+   link.href=new URL(link.getAttribute('href'),link.hasAttribute('download') ? packages : guides).href;
+  });
+ }
  var chapters=all('.chapter'),navLinks=all('.chapter-nav a');
  var present=false,slide=0,lastScroll=0,toastTimer;
  function announce(text){$('toast').textContent=text;$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(function(){$('toast').hidden=true;},3200);}

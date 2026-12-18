@@ -5,7 +5,7 @@ Este guia é para quem vai manter o **produto**. Para instalar o kit em uma apli
 ## Primeira leitura
 
 1. Leia o [estado atual](docs/estado-atual.md): o que existe, quais evidências estão disponíveis e o que ainda precisa de homologação.
-2. Veja a [apresentação HTML](docs/apresentacao/engineering-agent-kit.html). Baixe o arquivo e abra no navegador; ele funciona sem internet. A visualização de código do GitHub não executa a apresentação.
+2. Abra a [apresentação no navegador](https://matheusmatioli.github.io/Kit_Agents/apresentacao/engineering-agent-kit.html). Para apresentar sem internet, abra o [HTML local](docs/apresentacao/engineering-agent-kit.html) na sua cópia do repositório.
 3. Consulte a [arquitetura](docs/architecture.md) e as regras de manutenção em [AGENTS.md](AGENTS.md).
 4. Para discutir um executor próprio, use a [proposta de harness](docs/harness.md). Ela delimita uma evolução, não uma capacidade já entregue.
 

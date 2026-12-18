@@ -57,4 +57,4 @@ Os testes usaram Node.js 24.22.3 no Windows. A validação 1.4.0 cobriu 44 teste
 - [Implementação 1.3.0](implementation-1.3.0.md), [validação inicial](validation-1.3.0.json) e [revisão inicial](review-1.3.0.json) são registros históricos da primeira entrega. Os 134 aprovados e quatro skips da validação inicial antecedem a resolução da falta de npm.
 - [Homologação local de 30/11](homologacao-local-1.3.0.md) consolida os ensaios seguintes, a investigação nativa e a decisão sobre confiança.
 - Os dossiês completos permanecem nos repositórios consumidores, em `docs/agent-work/HOMOLOG-KIT-1.3.0/`. Eles não acompanham este repositório de produto; nenhum comando de contribuição depende deles.
-- A [apresentação HTML](apresentacao/engineering-agent-kit.html) resume funcionamento e limites para o time. Sua data de revisão não muda a data dos ensaios das aplicações.
+- A [apresentação HTML](https://matheusmatioli.github.io/Kit_Agents/apresentacao/engineering-agent-kit.html) resume funcionamento e limites para o time. Sua data de revisão não muda a data dos ensaios das aplicações.

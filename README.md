@@ -1,5 +1,7 @@
 # Engineering Agent Kit
 
+**[Abrir a apresentação no navegador](https://matheusmatioli.github.io/Kit_Agents/apresentacao/engineering-agent-kit.html)** · [Ir direto à instalação](https://matheusmatioli.github.io/Kit_Agents/apresentacao/engineering-agent-kit.html#como-usar)
+
 Produto para padronizar desenvolvimento assistido por agentes em repositórios **.NET/ASP.NET Core** e **React/TypeScript**. Um núcleo comum coordena especialistas conforme a tarefa; cada projeto define contexto, comandos e política. Versão do kit: **1.4.0**.
 
 A instalação funciona dentro do repositório consumidor, sem depender deste checkout. O núcleo não escolhe modelo. Adaptadores traduzem os papéis para executores compatíveis; descoberta, permissões, delegação e uso de contexto precisam ser homologados na versão/superfície utilizada. Arquivos de configuração não garantem execução em qualquer LLM.
@@ -20,7 +22,7 @@ A instalação funciona dentro do repositório consumidor, sem depender deste ch
 
 A preparação usa Node.js localmente. Para gerar apenas as definições de um executor, acrescente `--adapter codex` ou `--adapter claude`. Sem essa opção, a proposta contempla os dois. Credenciais, confiança e permissões continuam sob controle do ambiente. Uma resposta com referências e as chamadas de delegação observadas ajudam a conferir o primeiro uso.
 
-[Ver o passo a passo ilustrado](docs/apresentacao/engineering-agent-kit.html#como-usar) · [Detalhes de configuração e recuperação](docs/distribution.md)
+[Ver o passo a passo ilustrado](https://matheusmatioli.github.io/Kit_Agents/apresentacao/engineering-agent-kit.html#como-usar) · [HTML para uso offline](docs/apresentacao/engineering-agent-kit.html) · [Detalhes de configuração e recuperação](docs/distribution.md)
 
 ## Contribuir com o produto
 
@@ -71,4 +73,4 @@ node tooling/ci.mjs --output ./artifacts/check-001
 
 A saída reúne testes e quatro pacotes em pastas separadas. O diretório precisa ser novo. Os testes não iniciam LLM, não homologam subagentes nativos e não medem tokens de execução real.
 
-Para o primeiro envio ao repositório informado, siga o [roteiro de publicação no GitHub](docs/publicacao-github.md). Responsáveis, visibilidade, licença, tag e release continuam decisões do time.
+O [guia de publicação](docs/publicacao-github.md) explica como atualizar a apresentação no GitHub Pages.

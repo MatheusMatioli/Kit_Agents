@@ -1,6 +1,16 @@
-# Preparar e enviar ao GitHub
+# Publicação no GitHub
 
 Destino informado: [MatheusMatioli/Kit_Agents](https://github.com/MatheusMatioli/Kit_Agents).
+
+## Atualizar a apresentação
+
+O GitHub Pages publica a pasta `docs/` da branch `main` em [matheusmatioli.github.io/Kit_Agents/](https://matheusmatioli.github.io/Kit_Agents/). O arquivo `index.html` encaminha o visitante para a [apresentação](https://matheusmatioli.github.io/Kit_Agents/apresentacao/engineering-agent-kit.html). O arquivo `.nojekyll` mantém a publicação estática.
+
+1. Edite `docs/apresentacao/engineering-agent-kit.html` e abra o arquivo localmente para conferir a navegação.
+2. Revise os arquivos de `docs/` antes de integrar a alteração à `main`. Tudo nessa pasta fica acessível pelo site.
+3. Após a publicação, abra o [guia de instalação](https://matheusmatioli.github.io/Kit_Agents/apresentacao/engineering-agent-kit.html#como-usar) e confira os downloads das duas stacks. Os ZIPs vêm de `packages/` na `main`.
+
+## Histórico do primeiro envio
 
 Em **09/12/2026**, a pasta local do produto ainda não tinha repositório Git. A consulta `git ls-remote` ao destino terminou com sucesso e não retornou referências anunciadas. Isso é uma observação daquele momento, não uma garantia de que o remoto continuará vazio. A visibilidade pública/privada não foi confirmada.
 
@@ -69,6 +79,6 @@ Se surgirem referências novas no remoto, ou o push for recusado, reconcilie o h
 
 ## Orientação para o parceiro
 
-Após o envio, encaminhe o link do repositório e peça para começar pelo [README](../README.md), pelo [CONTRIBUTING](../CONTRIBUTING.md) e pelo [estado atual](estado-atual.md). Para a apresentação, ele pode abrir `docs/apresentacao/engineering-agent-kit.html` localmente no navegador. Publicação web é opcional e separada do versionamento.
+Para testar o kit, comece pela [apresentação](https://matheusmatioli.github.io/Kit_Agents/apresentacao/engineering-agent-kit.html) ou pelo [README](../README.md). Para contribuir, consulte o [guia do colaborador](../CONTRIBUTING.md) e o [estado atual](estado-atual.md).
 
 O [harness](harness.md) deve começar como proposta revisada e incremento local verificável. Autorização para contribuir no código não é aprovação para ampliar permissões, habilitar implementação remota ou publicar releases.
